@@ -1,148 +1,131 @@
 # PDF-RABBIT
 
-An end-to-end analysis framework for X-ray total scattering data with a fully integrated workflow of physically grounded corrections.  
-PDF-RABBIT was developed in the Laboratory of Structural Inorganic Chemistry, Graduate School of Engineering, Hokkaido University, under the supervision of Professor Akira Miura.
+PDF-RABBIT turns raw X-ray total scattering data into `S(Q)` and `G(r)`, and refines structural models against them. The correction parameters are obtained by optimization under physical constraints.
+
+Developed in the Laboratory of Structural Inorganic Chemistry, Graduate School of Engineering, Hokkaido University, under the supervision of Professor Akira Miura.
 
 ---
 
-## Purpose
-
-PDF-RABBIT is designed to analyze changes in local structural features from high-throughput X-ray total scattering measurements collected under external stimuli such as time, temperature, pressure, and chemical or electrochemical environments.
-
-- The framework extracts reliable and reproducible `S(Q)` and `G(r)` functions by optimizing hyperparameters subject to physically meaningful boundary conditions.
-- PDF-RABBIT provides an end-to-end workflow covering data reduction, correction, optimization, and structural modeling, particularly for large datasets.
+**Documentation: [pdf-rabbit.readthedocs.io](https://pdf-rabbit.readthedocs.io)**
 
 ---
 
-## Features
+## Installation
 
-- **Data preprocessing**
-- **Intensity corrections**
-  - Paalman–Pings absorption correction (cylindrical and flat-plate geometries)
-  - Secondary scattering correction
-  - Polarization correction
-  - Fluorescence correction
-  - Breit–Dirac recoil correction
-  - Normalization
-- **`S(Q)`, `F(Q)`, and `G(r)` optimization**
-  - Multi-parameter least-squares optimization
-- **`G(r) ↔ S(Q)` reverse transformation**
-- **Small-box fitting and refinement**
-
----
-
-## Requirements
-
-- **Python 3.14** (the wheel is built for CPython 3.14)
-- Dependencies are installed automatically: NumPy, SciPy, Matplotlib, Numba, xraydb, tabulate
-
-If you use a different Python version, create a dedicated environment first, for example:
+PDF-RABBIT needs **CPython 3.14**. If your current environment runs a
+different version, make a dedicated one:
 
 ```bash
 conda create -n pdf-rabbit python=3.14
 conda activate pdf-rabbit
 ```
 
----
-
-## Installation
-
-PDF-RABBIT is distributed as a Python wheel (`.whl`).
-
-### From PyPI
-
-```bash
-pip install pdf_rabbit
-```
-
 ### From a downloaded wheel (GitHub Releases)
 
-Download the latest `.whl` from the [Releases](../../releases) page, then install it directly:
+A wheel is built for one Python version and one platform, and the tag in its
+file name says which: `cp314` is CPython 3.14, and the part after it names the
+operating system and processor. `pip` refuses a wheel whose tag does not match
+the interpreter you run it with, so pick the matching row.
+
+| Platform | Wheel to download | Tested |
+|---|---|---|
+| Linux, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp314-cp314-manylinux_2_28_x86_64.whl` | yes |
+| Linux, ARM 64-bit | `pdf_rabbit-1.0-cp314-cp314-manylinux_2_28_aarch64.whl` | not tested |
+| Windows, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp314-cp314-win_amd64.whl` | not tested |
+| Windows, ARM 64-bit | `pdf_rabbit-1.0-cp314-cp314-win_arm64.whl` | not tested |
+| macOS, Apple silicon (M1 and later) | `pdf_rabbit-1.0-cp314-cp314-macosx_14_0_arm64.whl` | not tested |
+| macOS, Intel | `pdf_rabbit-1.0-cp314-cp314-macosx_13_0_x86_64.whl` | not tested |
+
+Only the Linux Intel/AMD 64-bit wheel has been run and verified against
+reference data. The others are produced by the same build and are expected to
+behave identically, but they have not been exercised on their own hardware. If
+one of them misbehaves, please report it by opening an issue.
+
+**Linux and macOS**
 
 ```bash
-pip install pdf_rabbit-<version>-cp314-none-any.whl
+conda activate pdf-rabbit
+pip install ./pdf_rabbit-1.0-cp314-cp314-manylinux_2_28_x86_64.whl
 ```
 
-All required dependencies are resolved and installed automatically.
+**Windows (PowerShell or Anaconda Prompt)**
+
+```powershell
+conda activate pdf-rabbit
+pip install .\pdf_rabbit-1.0-cp314-cp314-win_amd64.whl
+```
+
+Substitute the file name you downloaded. Dependencies are resolved and
+installed automatically.
+
+If `pip` answers `is not a supported wheel on this platform`, the tag does not
+match your interpreter. Check what it expects with:
+
+```bash
+pip debug --verbose
+```
+
+and compare the list it prints under "Compatible tags" with the tag in the
+file name.
+
+### macOS: OpenMP runtime
+
+The parallel kernels are built against OpenMP. Linux and Windows wheels carry
+what they need; on macOS the runtime is a separate library:
+
+```bash
+brew install libomp
+```
+
+### Checking the installation
+
+```bash
+python -c "import pdf_rabbit; print(pdf_rabbit.__version__)"
+```
 
 ---
 
 ## Quick start
 
-```python
-from xrd_data_processor import XrayDataProcessor, XrayDataPlotter
-from experimental_info import ExperimentalInfo
-from opt_sq import OptSq, SqOptimizer
-from calculate_rpdf import calculate_Gr
-from rpdf_postprocess import PDFPostProcess
-from rpdf_to_Sq import get_rSq
+Everything public is available from the top level:
 
-# ... build your processing workflow ...
+```python
+import pdf_rabbit as pr
+
+# data reduction: raw intensities -> corrections -> S(Q)/F(Q) -> G(r)
+rabbit = pr.PdfRabbit(...)
+
+# structure modeling and refinement
+structure  = pr.PDFStructure('CeO2.cif')
+calculator = pr.PDFCalculatorF0(structure, qmax=37.6, rmin=0.01, rmax=101, rstep=0.01)
+refiner    = pr.PDFRefiner(calculator=calculator, obs_G='CeO2.dat', rmin=1, rmax=100)
 ```
 
-Worked examples are provided in the [`notebooks/`](./notebooks) directory of this repository.
+The two halves of the package can also be used separately:
+
+```python
+from pdf_rabbit.get_pdf import GetSF, SFOptimizer, XrayDataProcessor
+from pdf_rabbit.fit_pdf import PDFStructure, PDFCalculatorF0, PDFRefiner
+```
+
+`numpy` and `matplotlib.pyplot` come along as `pr.np` and `pr.plt`, so a
+script needs no further imports.
+
+Worked examples and the full reference are in the
+[documentation](https://pdf-rabbit.readthedocs.io) and under
+[`docs/`](./docs) in this repository.
 
 ---
 
 ## License
 
-PDF-RABBIT is proprietary software distributed free of charge for academic and commercial research use. See [LICENSE](LICENSE) for the complete terms and conditions.
-
-### Permitted Use
-
-- Installation and use for academic or commercial research
-- Analysis of experimental data for research, educational, or commercial purposes
-- Publication and reporting of results derived from the software, with appropriate citation where applicable
-
-### Prohibited Use
-
-- Rebranding, or redistributing the software under a different name or as part of another product
-- Incorporation into a commercial product
-
-Commercial users, including industrial laboratories, CROs, and other for-profit organizations, are encouraged to make a good-faith donation to support continued development and maintenance.
+PDF-RABBIT is distributed free of charge under the Creative Commons
+Attribution-NonCommercial-NoDerivatives 4.0 International License
+([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)).
+See [LICENSE](LICENSE) for the complete terms and conditions.
 
 ---
 
 ## Citation
 
 A peer-reviewed publication and DOI will be released in due course. Users are encouraged to update citations once the formal publication becomes available.
-
-### Recommended acknowledgment for the Methods section
-
-Adapt the following text according to the scope of analysis performed.
-
-**For data reduction and PDF extraction:**
-
-> "Normalization to electron units, structure factor `S(Q)`, and pair distribution function `G(r)` were obtained using PDF-RABBIT, a self-consistent optimization framework for X-ray total scattering analysis."
-
-**When small-box refinement is performed using the same framework:**
-
-> "Small-box refinement was performed using PDF-RABBIT."
-
-To promote reproducibility, users are encouraged to report optimized parameters in the Supplementary Information where appropriate.
-
----
-
-## Contact
-
-**Developer**  
-Rana Hossain  
-Postdoctoral Research Associate
-
-**Supervision**  
-Akira Miura  
-Professor  
-Laboratory of Structural Inorganic Chemistry  
-Division of Applied Chemistry, Faculty of Engineering  
-Hokkaido University, Sapporo, Japan
-
-**Email**  
-rana.phy.buet@gmail.com; rana@eng.hokudai.ac.jp  
-cc: amiura@eng.hokudai.ac.jp
-
-For donation inquiries or general questions, please include:
-
-- Full name and designation
-- Laboratory, company, or institution
-- Principal investigator or supervisor (if applicable)
-- Research field

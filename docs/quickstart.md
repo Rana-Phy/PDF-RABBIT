@@ -54,16 +54,16 @@ predip_search_max = 1.9  # upper bound for pre-peak dip search (Å)
 ```
 ## Step 1 — Load Libraries
 ```python
-import numpy as np
-import matplotlib.pyplot as plt
-from xrd_data_processor import XrayDataProcessor, XrayDataPlotter
-from experimental_info import ExperimentalInfo
-from atomic_data_processor import AtomicDataProcessor
-from intensity_correction import IntensityCorrection
-from opt_sq import OptSq, SqOptimizer
-from calculate_rpdf import calculate_Gr
-from rpdf_postprocess import PDFPostProcess
-from rpdf_to_Sq import get_rSq
+import pdf_rabbit as pr
+
+# every public name is available from the top level
+from pdf_rabbit import (XrayDataProcessor, XrayDataPlotter, AddExpInfo,
+                        AtomicDataProcessor, IntensityCorrection,
+                        GetSF, SFOptimizer, calculate_Gr, PDFPostProcess,
+                        get_rSq)
+
+# numpy and pyplot come along, as pr.np and pr.plt
+np, plt = pr.np, pr.plt
 ```
 ## Step 2 — Load Raw Data
 ```python
@@ -76,9 +76,9 @@ two_theta, I_raw, I_bkg = data_processor.get_processed_data()
 XrayDataPlotter(data_processor).plot()
 ```
 ## Step 3 — Define the Experiment
-`ExperimentalInfo` stores the experimental parameters used throughout the analysis pipeline.
+`AddExpInfo` stores the experimental parameters used throughout the analysis pipeline.
 ```python
-exp = ExperimentalInfo(
+exp = AddExpInfo(
     geometry              = geometry,
     sample_composition    = sample_composition,
     sample_density        = sample_density,
@@ -103,12 +103,12 @@ ic.compute_secondary_scatter()     # Double-scattering contribution
 ic.compute_fluorescence_profile()  # Fluorescence background profile
 ```
 ## Step 6 — Optimise S(Q)
-`SqOptimizer` uses the L-BFGS-B algorithm to optimize S(Q).
+`SFOptimizer` uses the L-BFGS-B algorithm to optimize S(Q).
 The optimization attempts to enforce:
 * S(Q) → 1 at high Q
 * F(Q) → 0 at high Q
 ```python
-SQ_optimizer = OptSq(
+SQ_optimizer = GetSF(
     Q           = ap.Q,
     two_theta   = two_theta,
     I_sample    = I_raw,
@@ -129,7 +129,7 @@ SQ_optimizer = OptSq(
     sys_bias            = sys_bias,
     scaling_by          = scaling_by,
 )
-optimizer = SqOptimizer(SQ_optimizer)
+optimizer = SFOptimizer(SQ_optimizer)
 optimizer.optimize()
 SQ_optimizer.report()
 sq_results = SQ_optimizer.get_results()
@@ -197,7 +197,7 @@ Raw .dat files
 XrayDataProcessor       ← Load sample and background data
       │
       ▼
-ExperimentalInfo        ← Experimental parameters
+AddExpInfo        ← Experimental parameters
       │
       ▼
 AtomicDataProcessor     ← Scattering factors and recoil correction
@@ -206,7 +206,7 @@ AtomicDataProcessor     ← Scattering factors and recoil correction
 IntensityCorrection     ← Absorption and background corrections
       │
       ▼
-OptSq + SqOptimizer     ← Optimize S(Q)
+GetSF + SFOptimizer     ← Optimize S(Q)
       │
       ▼
 calculate_Gr            ← Fourier transform

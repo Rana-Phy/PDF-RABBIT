@@ -3,7 +3,7 @@
 project = "PDF-RABBIT"
 copyright = "2026, Rana Hossain"
 author = "Rana Hossain"
-release = "0.1.0"
+release = "1.0"
 
 extensions = [
     "myst_parser",          # lets you write pages in Markdown

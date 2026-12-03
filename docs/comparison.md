@@ -182,12 +182,15 @@ example.
 | PDFfit2 | C++ core, Python bindings | Levenberg–Marquardt, **analytic** derivatives | scripting |
 | PDFgui | PDFfit2 | same | GUI, project tree, staged fits, multi-phase/multi-dataset |
 | DiffPy-CMI | `libdiffpy`/`srreal` + `srfit` | any `scipy`/external optimizer; restraints, co-refinement of multiple datasets | Python framework |
-| PDF Rabbit Fit | pure Python + Numba JIT | `lmfit` (least-squares LM by default; numerical Jacobian) | scripting, sequential staged refiner |
+| PDF-RABBIT | every module compiled to a C extension, OpenMP on the hot kernels | `scipy.optimize.least_squares` (trust region reflective by default; numerical Jacobian), `lmfit` engines also available | scripting, sequential staged refiner |
 
-PDFfit2's analytic derivatives make its LM steps cheap and stable; PDF Rabbit
-Fit relies on `lmfit`'s numerical Jacobian, which is simpler but can stall on
-flat directions (e.g. a near-zero Jacobian on idealised synthetic data — a
-numerical artefact, not a model error). For multi-dataset / multi-technique
+PDFfit2's analytic derivatives make its LM steps cheap and stable; PDF-RABBIT
+relies on a numerical Jacobian, which is simpler but can stall on flat
+directions (e.g. a near-zero Jacobian on idealised synthetic data — a
+numerical artefact, not a model error). The default engine is scipy's trust
+region reflective, which handles bounds natively; this matters because several
+parameters are seeded on a bound, where the bound transform used by `lmfit`'s
+`leastsq` has zero derivative and the parameter cannot move. For multi-dataset / multi-technique
 co-refinement, DiffPy-CMI remains the most capable.
 
 ---

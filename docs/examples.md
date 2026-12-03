@@ -1,19 +1,21 @@
-# Example Notebooks
+# Examples
 
-Worked examples live in the
-[`notebooks/`](https://github.com/Rana-Phy/PDF-RABBIT/tree/main/notebooks)
-directory of the repository.
+## Data reduction
 
-To render notebooks directly inside these docs (like Glassure does), add the
-`nbsphinx` extension:
+[Quick Start](quickstart.md) walks a complete reduction of a CeO₂ dataset:
+raw intensities, the corrections, normalization, `S(Q)` optimization, and the
+`G(r)` that comes out of it. [Theory](theory.md) gives the equations behind
+each step.
 
-1. Add `nbsphinx` to `docs/requirements.txt`.
-2. Add `"nbsphinx"` to the `extensions` list in `docs/conf.py`.
-3. Place your `.ipynb` files under `docs/` and list them in a `toctree`.
+## Small-box refinement
 
-For now, link or describe each example here:
+[Quick Start (refinement)](rquickstart.md) loads a CIF, previews the model
+`G(r)`, runs a staged fit, and saves the result.
+[Reference](reference.md) documents every parameter,
+[Advanced](02_advanced.md) covers constraints, multi-phase and multi-dataset
+work, and [Disorder](disorder.md) covers disordered-phase fitting.
 
-- **CeO₂ reference workflow** — full reduction, correction, optimization, and
-  `G(r)` extraction.
+## Comparison with other programs
 
-<!-- Add one entry per example notebook. -->
+[Comparison](comparison.md) sets the conventions and defaults used here
+against PDFfit2, PDFgui and DiffPy-CMI.

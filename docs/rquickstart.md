@@ -6,12 +6,8 @@ staged fit, apply bounds, and save the result.
 ## 1. Setup
 
 ```python
-import sys
-sys.path.append(r'C:\pdf_rabbit_fit')
-
-from structure  import PDFStructure
-from calculator import PDFCalculator
-from refiner    import PDFRefiner, SequentialRefiner
+from pdf_rabbit import (PDFStructure, PDFCalculatorF0,
+                        PDFRefiner, SequentialRefiner)
 import matplotlib.pyplot as plt
 
 cif_path = r"CeO2.cif"
@@ -21,7 +17,7 @@ structure = PDFStructure(cif_path, use_symmetry=True)
 structure.initial_structure()
 structure.degrees_of_freedom()
 
-pdf_calculator = PDFCalculator(structure, rmin=1, rmax=24.3, biso=0.3)
+pdf_calculator = PDFCalculatorF0(structure, rmin=1, rmax=24.3, biso=0.3)
 plt.plot(pdf_calculator.r, pdf_calculator.pdf)   # preview before fitting
 
 refiner = PDFRefiner(pdf_calculator, Gr_path)

@@ -4,7 +4,7 @@ This covers the four classes you interact with directly, every argument that
 matters for use, the full tag vocabulary for staged refinement, and the
 controls for bounds, regularization, and output.
 
-You normally touch only: `PDFStructure`, `PDFCalculator`, `PDFRefiner`,
+You normally touch only: `PDFStructure`, `PDFCalculatorF0`, `PDFRefiner`,
 `SequentialRefiner`. The parameter machinery (`ParameterManager`,
 `StructuralParameters`, `PDFParameters`, `StructureUpdater`) runs underneath;
 the parts you may want are listed at the end.
@@ -41,13 +41,13 @@ occupancies), `occ` (per-site total), `Uij_crystal`.
 
 ---
 
-## PDFCalculator
+## PDFCalculatorF0
 
 Computes G(r) from a `PDFStructure` using the Jeong "rabbit" Gaussian peak
 model. Build once; re-evaluate by setting attributes or calling it.
 
 ```python
-PDFCalculator(structure,
+PDFCalculatorF0(structure,
               rmin=0.0, rmax=20.0, rstep=0.01, maxextension=5.0,
               qmin=0.0, qmax=0.0,
               biso=0.0, scale=1.0,
@@ -127,7 +127,7 @@ PDFRefiner(calculator, obs_file, rmin=None, rmax=None, sigma=None, verbose=True)
 
 | arg | meaning |
 |---|---|
-| `calculator` | a `PDFCalculator`. |
+| `calculator` | a `PDFCalculatorF0`. |
 | `obs_file` | two-column text file `r  G(r)` (`#` comments allowed). |
 | `rmin`, `rmax` | fit window (Å); default to the calculator's range. |
 | `sigma` | per-point uncertainties for weighting; either length-of-data or already masked. Default uniform weights. |
@@ -223,7 +223,7 @@ Access the live managers from a refiner via `ref.pm` (the `ParameterManager`),
 
 ```python
 st   = PDFStructure("material.cif", symprec=1e-4)
-calc = PDFCalculator(st, rmin=1.0, rmax=30.0, rstep=0.01,
+calc = PDFCalculatorF0(st, rmin=1.0, rmax=30.0, rstep=0.01,
                      qdamp=0.045, qmax=24.0)
 ref  = PDFRefiner(calc, "material.gr", rmin=1.5, rmax=28.0)
 
