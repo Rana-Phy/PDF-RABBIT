@@ -21,19 +21,17 @@ file name says which: `cp314` is CPython 3.14, and the part after it names the
 operating system and processor. `pip` refuses a wheel whose tag does not match
 the interpreter you run it with, so pick the matching row.
 
-| Platform | Wheel to download | Tested |
-|---|---|---|
-| Linux, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp314-cp314-manylinux_2_28_x86_64.whl` | yes |
-| Linux, ARM 64-bit | `pdf_rabbit-1.0-cp314-cp314-manylinux_2_28_aarch64.whl` | not tested |
-| Windows, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp314-cp314-win_amd64.whl` | not tested |
-| Windows, ARM 64-bit | `pdf_rabbit-1.0-cp314-cp314-win_arm64.whl` | not tested |
-| macOS, Apple silicon (M1 and later) | `pdf_rabbit-1.0-cp314-cp314-macosx_14_0_arm64.whl` | not tested |
-| macOS, Intel | `pdf_rabbit-1.0-cp314-cp314-macosx_13_0_x86_64.whl` | not tested |
+| Platform | Wheel |
+|---|---|
+| Linux, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` |
 
-Only the Linux Intel/AMD 64-bit wheel has been run and verified against
-reference data. The others are produced by the same build and are expected to
-behave identically, but they have not been exercised on their own hardware. If
-one of them misbehaves, please report it by opening an issue.
+This is the only build released so far. `manylinux_2_17` means it runs on any
+x86_64 Linux with glibc 2.17 or newer -- RHEL 7 and later -- and the OpenMP
+runtime is inside the wheel, so nothing else has to be installed.
+
+Builds for Windows, macOS and ARM are not available yet. On those platforms,
+compile from source: `BUILD.md` in the source tree has the per-OS
+instructions.
 
 ---
 
@@ -43,21 +41,10 @@ Download the wheel for your platform from the
 [Releases page](https://github.com/Rana-Phy/PDF-RABBIT/releases), then install
 it into the environment you made above.
 
-**Linux and macOS**
-
 ```bash
 conda activate pdf-rabbit
-pip install ./pdf_rabbit-1.0-cp314-cp314-manylinux_2_28_x86_64.whl
+pip install ./pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
 ```
-
-**Windows (PowerShell or Anaconda Prompt)**
-
-```powershell
-conda activate pdf-rabbit
-pip install .\pdf_rabbit-1.0-cp314-cp314-win_amd64.whl
-```
-
-Substitute the file name you downloaded.
 
 ## Dependencies
 
@@ -73,14 +60,12 @@ The wheel declares what it needs, so `pip` installs these for you:
 | xraydb | atomic scattering factors, absorption |
 | tabulate | the printed tables |
 
-## macOS: OpenMP runtime
+## OpenMP
 
-The parallel kernels are built against OpenMP. The Linux and Windows wheels
-carry what they need; on macOS the runtime is a separate library:
-
-```bash
-brew install libomp
-```
+The parallel kernels are built against OpenMP, and the runtime is inside the
+wheel -- `pdf_rabbit.libs/libgomp...so` -- so nothing has to be installed
+alongside it. A build made for another platform would need its own: the
+Visual C++ redistributable on Windows, `brew install libomp` on macOS.
 
 ---
 
