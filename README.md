@@ -12,55 +12,41 @@ Developed in the Laboratory of Structural Inorganic Chemistry, Graduate School o
 
 ## Installation
 
-PDF-RABBIT needs **CPython 3.14**. If your current environment runs a
-different version, make a dedicated one:
+PDF-RABBIT is distributed as a compiled wheel and needs **CPython 3.14**:
 
 ```bash
 conda create -n pdf-rabbit python=3.14
 conda activate pdf-rabbit
 ```
 
-### From a downloaded wheel (GitHub Releases)
-
-A wheel is built for one Python version and one platform, and the tag in its
-file name says which: `cp314` is CPython 3.14, and the part after it names the
-operating system and processor. `pip` refuses a wheel whose tag does not match
-the interpreter you run it with, so pick the matching row.
-
-| Platform | Wheel |
-|---|---|
-| Linux, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` |
-
-This is the only build released so far. `manylinux_2_17` means it runs on any
-x86_64 Linux with glibc 2.17 or newer -- RHEL 7 and later -- and the OpenMP
-runtime is inside the wheel, so nothing else has to be installed.
-
-Builds for Windows, macOS and ARM are not available yet. On those platforms,
-compile from source: `BUILD.md` in the source tree has the per-OS
-instructions.
+Download the wheel from the [Releases](../../releases) page and install it:
 
 ```bash
-conda activate pdf-rabbit
 pip install ./pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
 ```
 
-Dependencies are resolved and installed automatically.
+NumPy, SciPy, Matplotlib, pymatgen, lmfit, xraydb and tabulate are installed
+with it. Nothing else is needed: the OpenMP runtime the parallel kernels use
+is inside the wheel.
 
-If `pip` answers `is not a supported wheel on this platform`, the tag does not
-match your interpreter. Check what it expects with:
-
-```bash
-pip debug --verbose
-```
-
-and compare the list it prints under "Compatible tags" with the tag in the
-file name.
-
-### Checking the installation
+Then check it:
 
 ```bash
 python -c "import pdf_rabbit; print(pdf_rabbit.__version__)"
 ```
+
+### Which platforms
+
+| Platform | Status |
+|---|---|
+| Linux, Intel/AMD 64-bit | released — `manylinux_2_17`, so glibc 2.17 and newer (RHEL 7 onward) |
+| Windows, macOS, ARM | not released yet |
+
+A wheel is tied to one Python version and one platform, which is what the tag
+in its file name records, and `pip` refuses one that does not match the
+interpreter. If it answers `is not a supported wheel on this platform`, run
+`pip debug --verbose` and compare the tag in the file name with the list it
+prints under "Compatible tags" — the usual cause is a Python other than 3.14.
 
 ---
 

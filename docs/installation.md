@@ -14,24 +14,20 @@ conda activate pdf-rabbit
 
 ---
 
-## Choosing the right wheel
+## Which platforms
 
-A wheel is built for one Python version and one platform, and the tag in its
-file name says which: `cp314` is CPython 3.14, and the part after it names the
-operating system and processor. `pip` refuses a wheel whose tag does not match
-the interpreter you run it with, so pick the matching row.
-
-| Platform | Wheel |
+| Platform | Status |
 |---|---|
-| Linux, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` |
+| Linux, Intel/AMD 64-bit | released -- `manylinux_2_17`, so glibc 2.17 and newer (RHEL 7 onward) |
+| Windows, macOS, ARM | not released yet |
 
-This is the only build released so far. `manylinux_2_17` means it runs on any
-x86_64 Linux with glibc 2.17 or newer -- RHEL 7 and later -- and the OpenMP
-runtime is inside the wheel, so nothing else has to be installed.
+The file to download is
 
-Builds for Windows, macOS and ARM are not available yet. On those platforms,
-compile from source: `BUILD.md` in the source tree has the per-OS
-instructions.
+    pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+
+A wheel is tied to one Python version and one platform, which is what the tag
+in its file name records: `cp314` is CPython 3.14, and the rest names the
+operating system and the processor.
 
 ---
 
