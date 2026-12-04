@@ -216,3 +216,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# The released wheel is kept in the repository on purpose -- it is the only
+# form the package is distributed in. The dist/ rule above would hide it.
+!dist/
+!dist/*.whl

@@ -19,7 +19,8 @@ conda create -n pdf-rabbit python=3.14
 conda activate pdf-rabbit
 ```
 
-Download the wheel from the [Releases](../../releases) page and install it:
+The wheel is in [`dist/`](./dist) in this repository, and on the
+[Releases](../../releases) page. Install it with:
 
 ```bash
 pip install ./pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
