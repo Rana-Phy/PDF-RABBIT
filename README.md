@@ -118,8 +118,6 @@ Attribution-NonCommercial-NoDerivatives 4.0 International License
 | Permitted | academic and other non-commercial research, teaching, publishing results obtained with it, and passing the unmodified wheel to others |
 | Required | credit the authors, cite [arXiv:2612.05344](https://arxiv.org/abs/2612.05344), and state the licence |
 | Not permitted | commercial use of any kind, including selling it, charging for access to it, bundling it into a paid product or service, and research carried out for commercial advantage — and distributing a modified or derived version |
-
-Commercial use is available by separate agreement: write to the corresponding
-authors for written permission.
+| Commercial use | available by separate agreement: write to the corresponding authors for written permission |
 
 See [LICENSE](LICENSE) for the complete terms and conditions.
