@@ -33,7 +33,8 @@ operating system and the processor.
 
 ## Installing
 
-Download the wheel for your platform from the
+Download the wheel for your platform from
+[`dist/`](https://github.com/Rana-Phy/PDF-RABBIT/tree/main/dist) or the
 [Releases page](https://github.com/Rana-Phy/PDF-RABBIT/releases), then install
 it into the environment you made above.
 
@@ -65,15 +66,9 @@ The wheel declares what it needs, so `pip` installs these for you:
 
 ## OpenMP
 
-The parallel kernels are built against OpenMP.
-
-On Linux the runtime travels inside the wheel -- `pdf_rabbit.libs/libgomp...so`
--- so nothing has to be installed alongside it.
-
-On Windows it does not: the wheel expects `vcomp140.dll` from the
-[Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe),
-which most machines already have. `DLL load failed` on import means it is
-missing.
+The parallel kernels are built against OpenMP, and its runtime travels inside
+both wheels: `libgomp` on Linux, `vcomp140.dll` on Windows. Nothing has to be
+installed alongside them.
 
 ---
 

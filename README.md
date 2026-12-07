@@ -23,8 +23,7 @@ The wheels are in [`dist/`](./dist) in this repository, and on the
 [Releases](../../releases) page.
 
 **Linux** — `manylinux_2_17`, so any x86_64 Linux with glibc 2.17 or newer
-(RHEL 7 onward). The OpenMP runtime is inside the wheel, so nothing else is
-needed:
+(RHEL 7 onward):
 
 ```bash
 pip install ./pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
@@ -36,13 +35,9 @@ pip install ./pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86
 pip install .\pdf_rabbit-1.0-cp314-cp314-win_amd64.whl
 ```
 
-The Windows build needs the
-[Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe)
-for its OpenMP runtime. Most machines already have it; install it if the
-import fails with `DLL load failed`.
-
-Either way NumPy, SciPy, Matplotlib, pymatgen, lmfit, xraydb and tabulate are
-installed along with it. Then check:
+The OpenMP runtime is inside both wheels, so nothing else has to be
+installed. NumPy, SciPy, Matplotlib, pymatgen, lmfit, xraydb and tabulate
+come along with the package. Then check:
 
 ```bash
 python -c "import pdf_rabbit; print(pdf_rabbit.__version__)"
