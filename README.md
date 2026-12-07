@@ -59,38 +59,6 @@ prints under "Compatible tags" — the usual cause is a Python other than 3.14.
 
 ---
 
-## Quick start
-
-Everything public is available from the top level:
-
-```python
-import pdf_rabbit as pr
-
-# data reduction: raw intensities -> corrections -> S(Q)/F(Q) -> G(r)
-rabbit = pr.PdfRabbit(...)
-
-# structure modeling and refinement
-structure  = pr.PDFStructure('CeO2.cif')
-calculator = pr.PDFCalculatorF0(structure, qmax=37.6, rmin=0.01, rmax=101, rstep=0.01)
-refiner    = pr.PDFRefiner(calculator=calculator, obs_G='CeO2.dat', rmin=1, rmax=100)
-```
-
-The two halves of the package can also be used separately:
-
-```python
-from pdf_rabbit.get_pdf import GetSF, SFOptimizer, XrayDataProcessor
-from pdf_rabbit.fit_pdf import PDFStructure, PDFCalculatorF0, PDFRefiner
-```
-
-`numpy` and `matplotlib.pyplot` come along as `pr.np` and `pr.plt`, so a
-script needs no further imports.
-
-Worked examples and the full reference are in the
-[documentation](https://pdf-rabbit.readthedocs.io) and under
-[`docs/`](./docs) in this repository.
-
----
-
 ## License
 
 PDF-RABBIT is distributed free of charge under the Creative Commons
