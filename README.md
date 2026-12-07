@@ -54,10 +54,16 @@ pip install ./pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86
 pip install .\pdf_rabbit-1.0-cp314-cp314-win_amd64.whl
 ```
 
-NumPy, SciPy, Matplotlib, pymatgen, lmfit, xraydb, tabulate and JupyterLab are
-installed with it.
+NumPy, SciPy, Matplotlib, pymatgen, lmfit, xraydb and tabulate are installed
+with it.
 
-### 3. Check it
+### 3. Install Jupyter Notebook
+
+```bash
+pip install notebook
+```
+
+### 4. Check it
 
 ```bash
 python -c "import pdf_rabbit; print(pdf_rabbit.__version__)"
@@ -65,7 +71,7 @@ python -c "import pdf_rabbit; print(pdf_rabbit.__version__)"
 
 Expected: `1.0`
 
-### 4. Register the notebook kernel
+### 5. Register the notebook kernel
 
 **Linux**
 
@@ -79,7 +85,7 @@ python -m ipykernel install --user --name pdf-rabbit-lin --display-name "PDF-RAB
 python -m ipykernel install --user --name pdf-rabbit-win --display-name "PDF-RABBIT"
 ```
 
-Then `jupyter lab`, and pick **PDF-RABBIT** as the kernel.
+Then `jupyter notebook`, and pick **PDF-RABBIT** as the kernel.
 
 ---
 

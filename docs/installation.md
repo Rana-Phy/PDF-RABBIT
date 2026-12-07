@@ -72,7 +72,6 @@ The wheel declares what it needs, so `pip` installs these for you:
 | lmfit | the parameter model and the alternative fitting engines |
 | xraydb | atomic scattering factors, absorption |
 | tabulate | the printed tables |
-| JupyterLab | notebooks, where the worked examples are meant to be run |
 
 ## OpenMP
 
