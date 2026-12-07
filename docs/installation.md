@@ -8,8 +8,8 @@ PDF-RABBIT needs **CPython 3.14**. If your current environment runs a
 different version, make a dedicated one:
 
 ```bash
-conda create -n pdf-rabbit python=3.14
-conda activate pdf-rabbit
+conda create -n pdf-rabbit-v1 python=3.14
+conda activate pdf-rabbit-v1
 ```
 
 ---
@@ -39,14 +39,14 @@ Download the wheel for your platform from
 it into the environment you made above.
 
 ```bash
-conda activate pdf-rabbit
+conda activate pdf-rabbit-v1
 pip install ./pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
 ```
 
 On Windows:
 
 ```powershell
-conda activate pdf-rabbit
+conda activate pdf-rabbit-v1
 pip install .\pdf_rabbit-1.0-cp314-cp314-win_amd64.whl
 ```
 

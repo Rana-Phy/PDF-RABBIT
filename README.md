@@ -36,8 +36,8 @@ Install [Anaconda](https://www.anaconda.com/download) or
 [Miniconda](https://docs.conda.io/projects/miniconda/), then:
 
 ```bash
-conda create -n pdf-rabbit python=3.14
-conda activate pdf-rabbit
+conda create -n pdf-rabbit-v1 python=3.14
+conda activate pdf-rabbit-v1
 ```
 
 PDF-RABBIT needs its own environment. Python 3.14 is not optional: a wheel is
