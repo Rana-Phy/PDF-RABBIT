@@ -1,9 +1,6 @@
 # PDF-RABBIT
 
-PDF-RABBIT turns raw X-ray total scattering data into `S(Q)` and `G(r)`, and
-refines structural models against them. The correction parameters are obtained
-by optimization under physical constraints. The method is described in
-[arXiv:2612.05344](https://arxiv.org/abs/2612.05344).
+PDF-RABBIT reduces raw X-ray total scattering data to `S(Q)` and `G(r)`, with the correction parameters determined by enforcing the asymptotic limits of the structure factor, and refines structural models against the PDF using Q-dependent scattering weights ([arXiv:2612.05344](https://arxiv.org/abs/2612.05344)).
 
 Developed in the Laboratory of Structural Inorganic Chemistry, Graduate School
 of Engineering, Hokkaido University, under the supervision of Professor Akira
@@ -60,8 +57,9 @@ pip install ./pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86
 pip install .\pdf_rabbit-1.0-cp314-cp314-win_amd64.whl
 ```
 
-NumPy, SciPy, Matplotlib, pymatgen, lmfit, xraydb and tabulate are installed
-with it. The OpenMP runtime is inside both wheels, so nothing else is needed.
+NumPy, SciPy, Matplotlib, pymatgen, lmfit, xraydb, tabulate and JupyterLab
+are installed with it. The OpenMP runtime is inside both wheels, so nothing
+else is needed.
 
 ### 3. Check it
 
@@ -75,6 +73,18 @@ If `pip` answers `is not a supported wheel on this platform`, the environment
 is not Python 3.14 or the wheel is for another operating system. Run
 `pip debug --verbose` and compare the tag in the file name with the list under
 "Compatible tags".
+
+### 4. Register the notebook kernel
+
+JupyterLab comes with the package. Name the environment's kernel so it can be
+chosen from any notebook, including one started from Anaconda's base
+environment:
+
+```bash
+python -m ipykernel install --user --name pdf-rabbit --display-name "PDF-RABBIT"
+```
+
+Then `jupyter lab`, and pick **PDF-RABBIT** as the kernel.
 
 ---
 
