@@ -16,14 +16,14 @@ conda activate pdf-rabbit
 
 ## Which platforms
 
-| Platform | Status |
+| Platform | Wheel |
 |---|---|
-| Linux, Intel/AMD 64-bit | released -- `manylinux_2_17`, so glibc 2.17 and newer (RHEL 7 onward) |
-| Windows, macOS, ARM | not released yet |
+| Linux, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` |
+| Windows, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp314-cp314-win_amd64.whl` |
+| macOS, ARM | not released yet |
 
-The file to download is
-
-    pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+`manylinux_2_17` means any x86_64 Linux with glibc 2.17 or newer, RHEL 7
+onward.
 
 A wheel is tied to one Python version and one platform, which is what the tag
 in its file name records: `cp314` is CPython 3.14, and the rest names the
@@ -42,6 +42,13 @@ conda activate pdf-rabbit
 pip install ./pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
 ```
 
+On Windows:
+
+```powershell
+conda activate pdf-rabbit
+pip install .\pdf_rabbit-1.0-cp314-cp314-win_amd64.whl
+```
+
 ## Dependencies
 
 The wheel declares what it needs, so `pip` installs these for you:
@@ -58,10 +65,15 @@ The wheel declares what it needs, so `pip` installs these for you:
 
 ## OpenMP
 
-The parallel kernels are built against OpenMP, and the runtime is inside the
-wheel -- `pdf_rabbit.libs/libgomp...so` -- so nothing has to be installed
-alongside it. A build made for another platform would need its own: the
-Visual C++ redistributable on Windows, `brew install libomp` on macOS.
+The parallel kernels are built against OpenMP.
+
+On Linux the runtime travels inside the wheel -- `pdf_rabbit.libs/libgomp...so`
+-- so nothing has to be installed alongside it.
+
+On Windows it does not: the wheel expects `vcomp140.dll` from the
+[Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe),
+which most machines already have. `DLL load failed` on import means it is
+missing.
 
 ---
 

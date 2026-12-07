@@ -19,18 +19,30 @@ conda create -n pdf-rabbit python=3.14
 conda activate pdf-rabbit
 ```
 
-The wheel is in [`dist/`](./dist) in this repository, and on the
-[Releases](../../releases) page. Install it with:
+The wheels are in [`dist/`](./dist) in this repository, and on the
+[Releases](../../releases) page.
+
+**Linux** — `manylinux_2_17`, so any x86_64 Linux with glibc 2.17 or newer
+(RHEL 7 onward). The OpenMP runtime is inside the wheel, so nothing else is
+needed:
 
 ```bash
 pip install ./pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
 ```
 
-NumPy, SciPy, Matplotlib, pymatgen, lmfit, xraydb and tabulate are installed
-with it. Nothing else is needed: the OpenMP runtime the parallel kernels use
-is inside the wheel.
+**Windows** — 64-bit:
 
-Then check it:
+```powershell
+pip install .\pdf_rabbit-1.0-cp314-cp314-win_amd64.whl
+```
+
+The Windows build needs the
+[Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe)
+for its OpenMP runtime. Most machines already have it; install it if the
+import fails with `DLL load failed`.
+
+Either way NumPy, SciPy, Matplotlib, pymatgen, lmfit, xraydb and tabulate are
+installed along with it. Then check:
 
 ```bash
 python -c "import pdf_rabbit; print(pdf_rabbit.__version__)"
@@ -40,8 +52,9 @@ python -c "import pdf_rabbit; print(pdf_rabbit.__version__)"
 
 | Platform | Status |
 |---|---|
-| Linux, Intel/AMD 64-bit | released — `manylinux_2_17`, so glibc 2.17 and newer (RHEL 7 onward) |
-| Windows, macOS, ARM | not released yet |
+| Linux, Intel/AMD 64-bit | released |
+| Windows, Intel/AMD 64-bit | released |
+| macOS, ARM | not released yet |
 
 A wheel is tied to one Python version and one platform, which is what the tag
 in its file name records, and `pip` refuses one that does not match the
