@@ -70,4 +70,24 @@ See [LICENSE](LICENSE) for the complete terms and conditions.
 
 ## Citation
 
-A peer-reviewed publication and DOI will be released in due course. Users are encouraged to update citations once the formal publication becomes available.
+Rana Hossain, Koji Ohara, Koki Muraoka, Satoshi Hiroi, Maxence Vigier,
+Michael J. Pitcher and Akira Miura,
+*Overcoming the tradeoff between time-resolution and reliability in local
+structure determination*, arXiv:2612.05344 (2026).
+[doi.org/10.48550/arXiv.2612.05344](https://doi.org/10.48550/arXiv.2612.05344)
+
+```bibtex
+@misc{pdfrabbit2026,
+  title  = {Overcoming the tradeoff between time-resolution and reliability
+            in local structure determination},
+  author = {Hossain, Rana and Ohara, Koji and Muraoka, Koki and Hiroi, Satoshi
+            and Vigier, Maxence and Pitcher, Michael J. and Miura, Akira},
+  year   = {2026},
+  eprint = {2612.05344},
+  archivePrefix = {arXiv},
+  primaryClass  = {cond-mat.mtrl-sci},
+  doi    = {10.48550/arXiv.2612.05344}
+}
+```
+
+Please update the citation once the peer-reviewed version appears.
