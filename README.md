@@ -43,7 +43,7 @@ come along with the package. Then check:
 python -c "import pdf_rabbit; print(pdf_rabbit.__version__)"
 ```
 
-### Which platforms
+### Platforms
 
 | Platform | Status |
 |---|---|
