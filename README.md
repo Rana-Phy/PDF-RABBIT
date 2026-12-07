@@ -1,6 +1,6 @@
 # PDF-RABBIT
 
-PDF-RABBIT reduces raw X-ray total scattering data to `S(Q)` and `G(r)`, with the correction parameters determined by enforcing the asymptotic limits of the structure factor, and refines structural models against the PDF using Q-dependent scattering weights ([arXiv:2612.05344](https://arxiv.org/abs/2612.05344)).
+PDF-RABBIT reduces raw X-ray total scattering data to the structure factor `S(Q)` and the reduced pair distribution function `G(r)`, with the correction parameters determined by enforcing the asymptotic limits of `S(Q)`, and refines structural models against `G(r)` using Q-dependent scattering weights ([arXiv:2612.05344](https://arxiv.org/abs/2612.05344)).
 
 Developed in the Laboratory of Structural Inorganic Chemistry, Graduate School
 of Engineering, Hokkaido University, under the supervision of Professor Akira
@@ -14,9 +14,7 @@ Miura.
 
 ## Installation
 
-PDF-RABBIT is distributed as a compiled wheel. It is tested with Anaconda on
-**CPython 3.14**, 64-bit, on Linux and Windows. Other Python distributions
-are untested.
+Tested with Anaconda on CPython 3.14, 64-bit, on Linux and Windows.
 
 | Platform | Wheel |
 |---|---|
@@ -24,26 +22,25 @@ are untested.
 | Windows, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp314-cp314-win_amd64.whl` |
 | macOS, ARM | not released yet |
 
-`manylinux_2_17` means any x86_64 Linux with glibc 2.17 or newer, RHEL 7
-onward.
-
 ### 1. Create the environment
 
-Install [Anaconda](https://www.anaconda.com/download) or
-[Miniconda](https://docs.conda.io/projects/miniconda/), then:
+**Linux**
 
 ```bash
-conda create -n pdf-rabbit-v1 python=3.14
-conda activate pdf-rabbit-v1
+conda create -n pdf-rabbit-lin python=3.14
+conda activate pdf-rabbit-lin
 ```
 
-PDF-RABBIT needs its own environment. Python 3.14 is not optional: a wheel is
-built for one Python version and `pip` refuses it on any other.
+**Windows**
+
+```powershell
+conda create -n pdf-rabbit-win python=3.14
+conda activate pdf-rabbit-win
+```
 
 ### 2. Install the wheel
 
-Download the wheel for your platform from [`dist/`](./dist), then, with the
-environment active:
+Download the wheel for your platform from [`dist/`](./dist).
 
 **Linux**
 
@@ -57,9 +54,8 @@ pip install ./pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86
 pip install .\pdf_rabbit-1.0-cp314-cp314-win_amd64.whl
 ```
 
-NumPy, SciPy, Matplotlib, pymatgen, lmfit, xraydb, tabulate and JupyterLab
-are installed with it. The OpenMP runtime is inside both wheels, so nothing
-else is needed.
+NumPy, SciPy, Matplotlib, pymatgen, lmfit, xraydb, tabulate and JupyterLab are
+installed with it.
 
 ### 3. Check it
 
@@ -69,19 +65,18 @@ python -c "import pdf_rabbit; print(pdf_rabbit.__version__)"
 
 Expected: `1.0`
 
-If `pip` answers `is not a supported wheel on this platform`, the environment
-is not Python 3.14 or the wheel is for another operating system. Run
-`pip debug --verbose` and compare the tag in the file name with the list under
-"Compatible tags".
-
 ### 4. Register the notebook kernel
 
-JupyterLab comes with the package. Name the environment's kernel so it can be
-chosen from any notebook, including one started from Anaconda's base
-environment:
+**Linux**
 
 ```bash
-python -m ipykernel install --user --name pdf-rabbit --display-name "PDF-RABBIT"
+python -m ipykernel install --user --name pdf-rabbit-lin --display-name "PDF-RABBIT"
+```
+
+**Windows**
+
+```powershell
+python -m ipykernel install --user --name pdf-rabbit-win --display-name "PDF-RABBIT"
 ```
 
 Then `jupyter lab`, and pick **PDF-RABBIT** as the kernel.
@@ -110,8 +105,6 @@ structure determination*, arXiv:2612.05344 (2026).
 }
 ```
 
-Please update the citation once the peer-reviewed version appears.
-
 ---
 
 ## License
@@ -119,4 +112,14 @@ Please update the citation once the peer-reviewed version appears.
 PDF-RABBIT is distributed free of charge under the Creative Commons
 Attribution-NonCommercial-NoDerivatives 4.0 International License
 ([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)).
+
+| | |
+|---|---|
+| Permitted | academic and other non-commercial research, teaching, publishing results obtained with it, and passing the unmodified wheel to others |
+| Required | credit the authors, cite [arXiv:2612.05344](https://arxiv.org/abs/2612.05344), and state the licence |
+| Not permitted | commercial use of any kind, including selling it, charging for access to it, bundling it into a paid product or service, and research carried out for commercial advantage — and distributing a modified or derived version |
+
+Commercial use is available by separate agreement: write to the corresponding
+authors for written permission.
+
 See [LICENSE](LICENSE) for the complete terms and conditions.
