@@ -34,6 +34,15 @@ The toolkit works in two steps: **Chapter 1** reduces raw data to `G(r)`;
 
 ---
 
+The method and this framework are described in:
+
+Hossain, R. *et al.* [Overcoming the tradeoff between time-resolution and
+reliability in local structure
+determination](https://doi.org/10.48550/arXiv.2612.05344).
+*arXiv* **2026**, 2612.05344.
+
+---
+
 ```{toctree}
 :maxdepth: 1
 :caption: Getting Started
