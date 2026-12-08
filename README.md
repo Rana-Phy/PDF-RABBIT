@@ -54,16 +54,11 @@ pip install ./pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86
 pip install .\pdf_rabbit-1.0-cp314-cp314-win_amd64.whl
 ```
 
-NumPy, SciPy, Matplotlib, pymatgen, lmfit, xraydb and tabulate are installed
-with it.
+NumPy, SciPy, Matplotlib, pymatgen, lmfit, xraydb, xraylib, tabulate,
+Jupyter Notebook and PyQt6 are installed with it, so `jupyter notebook` and
+`plt.show()` work straight away.
 
-### 3. Install Jupyter Notebook
-
-```bash
-pip install notebook
-```
-
-### 4. Check it
+### 3. Check it
 
 ```bash
 python -c "import pdf_rabbit; print(pdf_rabbit.__version__)"
@@ -71,7 +66,7 @@ python -c "import pdf_rabbit; print(pdf_rabbit.__version__)"
 
 Expected: `1.0`
 
-### 5. Register the notebook kernel
+### 4. Register the notebook kernel
 
 **Linux**
 
