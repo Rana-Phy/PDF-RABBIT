@@ -4,20 +4,20 @@ PDF-RABBIT is released as compiled binary wheels. Every module of the package
 is built as a C extension, so an installed copy contains binaries and no
 readable Python source.
 
-PDF-RABBIT needs **CPython 3.14**. If your current environment runs a
+PDF-RABBIT needs **CPython 3.15**. If your current environment runs a
 different version, make a dedicated one:
 
 On Linux:
 
 ```bash
-conda create -n pdf-rabbit-lin python=3.14
+conda create -n pdf-rabbit-lin python=3.15
 conda activate pdf-rabbit-lin
 ```
 
 On Windows:
 
 ```powershell
-conda create -n pdf-rabbit-win python=3.14
+conda create -n pdf-rabbit-win python=3.15
 conda activate pdf-rabbit-win
 ```
 
@@ -27,15 +27,15 @@ conda activate pdf-rabbit-win
 
 | Platform | Wheel |
 |---|---|
-| Linux, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` |
-| Windows, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp314-cp314-win_amd64.whl` |
+| Linux, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` |
+| Windows, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp315-cp315-win_amd64.whl` |
 | macOS, ARM | not released yet |
 
 `manylinux_2_17` means any x86_64 Linux with glibc 2.17 or newer, RHEL 7
 onward.
 
 A wheel is tied to one Python version and one platform, which is what the tag
-in its file name records: `cp314` is CPython 3.14, and the rest names the
+in its file name records: `cp315` is CPython 3.15, and the rest names the
 operating system and the processor.
 
 ---
@@ -49,14 +49,14 @@ it into the environment you made above.
 
 ```bash
 conda activate pdf-rabbit-lin
-pip install ./pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+pip install ./pdf_rabbit-1.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
 ```
 
 On Windows:
 
 ```powershell
 conda activate pdf-rabbit-win
-pip install .\pdf_rabbit-1.0-cp314-cp314-win_amd64.whl
+pip install .\pdf_rabbit-1.0-cp315-cp315-win_amd64.whl
 ```
 
 ## Dependencies
@@ -97,5 +97,5 @@ pip debug --verbose
 ```
 
 and compare the list it prints under **Compatible tags** with the tag in the
-file name. The usual causes are a Python version other than 3.14, or a wheel
+file name. The usual causes are a Python version other than 3.15, or a wheel
 downloaded for the wrong operating system or processor.

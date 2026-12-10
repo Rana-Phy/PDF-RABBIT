@@ -14,12 +14,12 @@ Miura.
 
 ## Installation
 
-Tested with Anaconda on CPython 3.14, 64-bit, on Linux and Windows.
+Tested with Anaconda on CPython 3.15, 64-bit, on Linux and Windows.
 
 | Platform | Wheel |
 |---|---|
-| Linux, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` |
-| Windows, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp314-cp314-win_amd64.whl` |
+| Linux, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` |
+| Windows, Intel/AMD 64-bit | `pdf_rabbit-1.0-cp315-cp315-win_amd64.whl` |
 | macOS, ARM | not released yet |
 
 ### 1. Create the environment
@@ -27,14 +27,14 @@ Tested with Anaconda on CPython 3.14, 64-bit, on Linux and Windows.
 **Linux**
 
 ```bash
-conda create -n pdf-rabbit-lin python=3.14
+conda create -n pdf-rabbit-lin python=3.15
 conda activate pdf-rabbit-lin
 ```
 
 **Windows**
 
 ```powershell
-conda create -n pdf-rabbit-win python=3.14
+conda create -n pdf-rabbit-win python=3.15
 conda activate pdf-rabbit-win
 ```
 
@@ -45,13 +45,13 @@ Download the wheel for your platform from [`dist/`](./dist).
 **Linux**
 
 ```bash
-pip install ./pdf_rabbit-1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+pip install ./pdf_rabbit-1.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
 ```
 
 **Windows**
 
 ```powershell
-pip install .\pdf_rabbit-1.0-cp314-cp314-win_amd64.whl
+pip install .\pdf_rabbit-1.0-cp315-cp315-win_amd64.whl
 ```
 
 NumPy, SciPy, Matplotlib, pymatgen, lmfit, xraydb, xraylib, tabulate,
