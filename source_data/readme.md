@@ -11,14 +11,36 @@
 | `Figure_7.csv` | Temperature-dependent phase transition of $\mathrm{Ag_2S}$. | `python plot_fig_7.py` | `Figure_7.pdf` |
 | `Figure_8.csv` | Temperature-dependent partial PDFs and refined local structures. | `python plot_fig_8.py` | `Figure_8.pdf` |
 
+## Data Format
+
+* **File Format:** UTF-8 encoded, comma-separated `.csv` files with a single header row and no index column.
+* **Column Naming:** Headers follow `Panel_<label>_<Sample/Condition>_<Quantity>_<Unit>` (e.g., `Panel_a_CeO2_BL04B2_1s_G_Ainv2`), mapping each curve to its subplot and physical quantity.
+* **Units:** Suffixes denote physical units: `_A` ($\mathrm{\AA}$), `_A2` ($\mathrm{\AA^2}$), `_Ainv` ($\mathrm{\AA^{-1}}$), `_Ainv2` ($\mathrm{\AA^{-2}}$), `_1e3CPS` ($\times 10^3\;\mathrm{counts\;s^{-1}}$), and `_deg` (degrees $2\theta$); dimensionless quantities omit a unit suffix.
+
+## How to Reproduce the Figures
+
+1. Download the `source_data` folder (or repository) containing the `.csv` files and `.py` scripts.
+
+2. Navigate to the `source_data` directory:
+   
+```bash
+   cd source_data
+   
+```
+
+3. Run a figure script using the command listed in the table above (e.g., for Figure 1):
+   
+```bash
+   python plot_fig_1.py
+   
+```
+
 ## Requirements
 
-* Python 3.8 or later
-* `numpy`
-* `pandas`
-* `matplotlib`
+* Python 3.15 or later
 
 Install the required packages via `pip`:
 
 ```bash
 pip install numpy pandas matplotlib
+```
