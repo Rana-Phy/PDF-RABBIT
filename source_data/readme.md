@@ -25,22 +25,18 @@
    
 ```bash
    cd source_data
-   
 ```
 
 3. Run a figure script using the command listed in the table above (e.g., for Figure 1):
    
 ```bash
-   python plot_fig_1.py
-   
+   python plot_fig_1.py 
 ```
 
 ## Requirements
 
 * Python 3.15 or later
-
 Install the required packages via `pip`:
-
 ```bash
 pip install numpy pandas matplotlib
 ```
